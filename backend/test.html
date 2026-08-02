@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
+<script>
+
+const socket =
+io("http://localhost:8000");
+
+socket.on(
+    "connect",
+    () => {
+
+        console.log(
+            "Connected"
+        );
+    }
+);
+
+socket.on(
+    "new-sos-alert",
+    (data) => {
+
+        console.log(
+            "SOS RECEIVED",
+            data
+        );
+    }
+);
+
+</script>
+
+</body>
+</html>

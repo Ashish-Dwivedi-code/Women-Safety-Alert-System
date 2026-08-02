@@ -1,0 +1,271 @@
+/* ============================================================
+   Heatmap.css  —  Light Theme
+   Matches AdminDashboard / AdminIncidents / AdminSOS / AdminUsers
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ---------- Reset (scoped) ---------- */
+.hm-root *,
+.hm-root *::before,
+.hm-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Root shell ---------- */
+.hm-root {
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top bar / header ---------- */
+.hm-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+}
+
+.hm-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hm-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.hm-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.hm-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 5px 14px;
+}
+
+.hm-header-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* ---------- Map wrapper — MUST be position:relative ---------- */
+.hm-map-wrap {
+  position: relative;   /* legend is absolute inside this */
+  flex: 1;              /* fills remaining viewport height */
+  min-height: 500px;
+}
+
+/* ---------- Leaflet map fills its wrapper ---------- */
+.hm-map {
+  height: 100%;
+  width: 100%;
+  min-height: 500px;
+}
+
+/* ---------- Legend overlay — positioned inside hm-map-wrap --- */
+.hm-legend {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;        /* above Leaflet tiles (z-index ~400) */
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  min-width: 190px;
+  animation: slideInRight 0.3s ease;
+}
+
+.hm-legend-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.hm-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.hm-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.hm-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(0,0,0,0.08);
+}
+
+.hm-legend-dot.red    { background: #ef4444; }
+.hm-legend-dot.orange { background: #f97316; }
+.hm-legend-dot.yellow { background: #eab308; }
+.hm-legend-dot.green  { background: #22c55e; }
+.hm-legend-dot.blue   { background: #3b82f6; }
+
+.hm-legend-label {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hm-legend-level {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.hm-legend-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* ---------- Point count badge (bottom-left of map) ---------- */
+.hm-points-badge {
+  position: absolute;
+  bottom: 28px;
+  left: 16px;
+  z-index: 1000;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hm-points-num {
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 13px;
+}
+
+/* ---------- Loading state ---------- */
+.hm-loading-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  gap: 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.hm-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.hm-loading-text {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .hm-header {
+    padding: 12px 16px;
+  }
+
+  .hm-title {
+    font-size: 17px;
+  }
+
+  .hm-legend {
+    top: 10px;
+    right: 10px;
+    padding: 12px 14px;
+    min-width: 160px;
+  }
+
+  .hm-legend-level {
+    font-size: 12px;
+  }
+
+  .hm-legend-desc {
+    display: none; /* hide sub-label on small screens */
+  }
+
+  .hm-map-wrap {
+    min-height: 400px;
+  }
+
+  .hm-map {
+    min-height: 400px;
+  }
+}

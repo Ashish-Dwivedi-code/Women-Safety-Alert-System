@@ -1,0 +1,460 @@
+/* ============================================================
+   AdminSOS.css  —  Light Theme
+   Matches the AdminDashboard / AdminIncidents design system
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70%  { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* ---------- Reset (scoped) ---------- */
+.as-root *,
+.as-root *::before,
+.as-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Root shell ---------- */
+.as-root {
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: #1e293b;
+  padding: 40px 24px;
+}
+
+/* ---------- Inner width cap ---------- */
+.as-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- Page header ---------- */
+.as-page-header {
+  margin-bottom: 36px;
+}
+
+.as-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.as-page-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.as-page-subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* ---------- Section label ---------- */
+.as-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* ---------- Divider ---------- */
+.as-divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 0 0 32px 0;
+}
+
+/* ---------- Stats grid ---------- */
+.as-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.as-stat-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px 20px 20px 16px;
+  border-left: 4px solid var(--accent, #ef4444);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: default;
+}
+
+.as-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.as-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.as-stat-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--accent, #ef4444);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Alert list ---------- */
+.as-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Alert card ---------- */
+.as-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  animation: fadeInUp 0.25s ease both;
+  transition: box-shadow 0.2s ease;
+}
+
+.as-card:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Status-colored left strip */
+.as-card-strip {
+  height: 3px;
+  width: 100%;
+  background: var(--strip-color, #94a3b8);
+}
+
+.as-card-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Top row: user info + status badge */
+.as-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.as-card-user {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.as-card-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.as-card-email {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.as-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* Status badge */
+.as-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--badge-bg, rgba(148,163,184,0.15));
+  color: var(--badge-color, #64748b);
+  border: 1px solid var(--badge-color, #cbd5e1);
+  white-space: nowrap;
+}
+
+/* Pulsing dot for active alerts */
+.as-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--badge-color, #64748b);
+  flex-shrink: 0;
+}
+
+.as-status-dot.active {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+.as-card-time {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* ---------- Map ---------- */
+.as-map {
+  height: 240px;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+/* ---------- Card actions ---------- */
+.as-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Google Maps link — styled as a button */
+.as-btn-maps {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.as-btn-maps:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+/* Resolve button */
+.as-btn-resolve {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 6px;
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.as-btn-resolve:hover {
+  background: #bbf7d0;
+  border-color: #4ade80;
+}
+
+/* ---------- SOS Popup Modal ---------- */
+.as-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(3px);
+  padding: 16px;
+}
+
+.as-modal {
+  background: #ffffff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px 28px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.2s ease;
+  border-top: 4px solid #ef4444;
+}
+
+.as-modal-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.as-modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ef4444;
+  margin-bottom: 6px;
+}
+
+.as-modal-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.as-modal-body {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.as-modal-ok {
+  padding: 10px 36px;
+  background: #ef4444;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.as-modal-ok:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* ---------- Empty state ---------- */
+.as-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  color: #94a3b8;
+  gap: 12px;
+  text-align: center;
+}
+
+.as-empty-icon {
+  font-size: 40px;
+  opacity: 0.5;
+}
+
+.as-empty-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- Loading state ---------- */
+.as-loading-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  gap: 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.as-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #ef4444;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.as-loading-text {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .as-root {
+    padding: 24px 16px;
+  }
+
+  .as-page-title {
+    font-size: 22px;
+  }
+
+  .as-card-top {
+    flex-direction: column;
+  }
+
+  .as-card-right {
+    align-items: flex-start;
+  }
+
+  .as-map {
+    height: 200px;
+  }
+
+  .as-modal {
+    padding: 28px 20px 24px;
+  }
+}

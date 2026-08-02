@@ -1,0 +1,349 @@
+/* ============================================================
+   AdminUsers.css  —  Light Theme
+   Matches AdminDashboard / AdminIncidents / AdminSOS system
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Reset (scoped) ---------- */
+.au-root *,
+.au-root *::before,
+.au-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Root shell ---------- */
+.au-root {
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: #1e293b;
+  padding: 40px 24px;
+}
+
+/* ---------- Inner width cap ---------- */
+.au-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- Page header ---------- */
+.au-page-header {
+  margin-bottom: 36px;
+}
+
+.au-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.au-page-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.au-page-subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* ---------- Toolbar (search + count) ---------- */
+.au-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+/* Search input wrapper */
+.au-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+.au-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+  color: #94a3b8;
+}
+
+.au-search {
+  width: 100%;
+  padding: 10px 14px 10px 36px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+.au-search::placeholder {
+  color: #94a3b8;
+}
+
+.au-search:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Result count pill */
+.au-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 5px 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  white-space: nowrap;
+}
+
+.au-count-num {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* ---------- User grid ---------- */
+.au-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+/* ---------- User card ---------- */
+.au-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  animation: fadeInUp 0.2s ease both;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.au-card:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Thin accent strip at top */
+.au-card-strip {
+  height: 3px;
+  background: #3b82f6;
+}
+
+.au-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Avatar + name row */
+.au-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.au-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.au-card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.au-card-joined {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Contact info */
+.au-card-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #f1f5f9;
+}
+
+.au-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.au-contact-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Stats row */
+.au-card-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.au-stat-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: var(--pill-bg, #f8fafc);
+  border: 1px solid var(--pill-border, #e2e8f0);
+}
+
+.au-stat-pill-icon {
+  font-size: 16px;
+}
+
+.au-stat-pill-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--pill-color, #1e293b);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.au-stat-pill-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pill-color, #64748b);
+  opacity: 0.8;
+}
+
+/* ---------- Empty state ---------- */
+.au-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  color: #94a3b8;
+  gap: 12px;
+  text-align: center;
+}
+
+.au-empty-icon {
+  font-size: 40px;
+  opacity: 0.45;
+}
+
+.au-empty-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- Loading state ---------- */
+.au-loading-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  gap: 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.au-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.au-loading-text {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .au-root {
+    padding: 24px 16px;
+  }
+
+  .au-page-title {
+    font-size: 22px;
+  }
+
+  .au-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .au-search-wrap {
+    max-width: 100%;
+  }
+
+  .au-grid {
+    grid-template-columns: 1fr;
+  }
+}

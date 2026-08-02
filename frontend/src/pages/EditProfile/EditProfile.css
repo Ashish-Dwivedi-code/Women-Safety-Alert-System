@@ -1,0 +1,260 @@
+/* ============================================================
+   EditProfile.css  —  Light Theme
+   Matches Profile / ChangePassword / Admin design system
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Reset (scoped) ---------- */
+.ep-root *,
+.ep-root *::before,
+.ep-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Root shell ---------- */
+.ep-root {
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: #1e293b;
+  padding: 48px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* ---------- Card ---------- */
+.ep-card {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeInUp 0.25s ease;
+}
+
+/* ---------- Back button ---------- */
+.ep-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: color 0.15s;
+  width: fit-content;
+}
+
+.ep-back:hover {
+  color: #1e293b;
+}
+
+/* ---------- Page header ---------- */
+.ep-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ep-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.ep-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.ep-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* ---------- Form panel ---------- */
+.ep-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 28px 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- Field ---------- */
+.ep-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ep-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.ep-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1e293b;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ep-input::placeholder {
+  color: #94a3b8;
+}
+
+.ep-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  background: #ffffff;
+}
+
+/* Skeleton shimmer for fields while initial fetch is in flight */
+.ep-input.ep-skeleton {
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 25%,
+    #e8edf3 37%,
+    #f1f5f9 63%
+  );
+  background-size: 400% 100%;
+  animation: ep-shimmer 1.4s ease infinite;
+}
+
+@keyframes ep-shimmer {
+  0%   { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ---------- Actions row ---------- */
+.ep-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.ep-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s, border-color 0.15s;
+  border: 1px solid transparent;
+}
+
+/* Primary — Save (takes more width) */
+.ep-btn-save {
+  flex: 2;
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
+}
+
+.ep-btn-save:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+}
+
+.ep-btn-save:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Secondary — Cancel */
+.ep-btn-cancel {
+  flex: 1;
+  background: #ffffff;
+  color: #475569;
+  border-color: #e2e8f0;
+}
+
+.ep-btn-cancel:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+/* Spinner inside save button */
+.ep-btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  .ep-root {
+    padding: 28px 16px;
+    align-items: flex-start;
+  }
+
+  .ep-title {
+    font-size: 19px;
+  }
+
+  .ep-panel {
+    padding: 20px 16px;
+  }
+
+  .ep-actions {
+    flex-direction: column-reverse;
+  }
+
+  .ep-btn-save,
+  .ep-btn-cancel {
+    flex: 1;
+    width: 100%;
+  }
+}
