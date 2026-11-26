@@ -366,6 +366,5 @@ Implemented using Socket.IO
 
 # 👨‍💻 Author
 
-**Sachin**
+**Ashish Dwivedi**
 
-GitHub: https://github.com/Sachin06016268

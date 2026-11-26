@@ -5,8 +5,14 @@ import { DB_NAME} from "../constants.js"
 const connectDB = async() => {
 
     try {
-        console.log("Mongo DB URI : ", process.env.MONGODB_URI)
-        const connectionInstance = await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`)
+        const mongoUri = process.env.MONGODB_URI?.replace(/\/+$/, "")
+
+        if (!mongoUri) {
+            throw new Error("MONGODB_URI is missing. Add it to backend/.env")
+        }
+
+        console.log("Mongo DB URI : ", mongoUri.replace(/\/\/[^@/]+@/, "//***@"))
+        const connectionInstance = await mongoose.connect(`${mongoUri}/${DB_NAME}`)
     
         console.log(`\n MongoDB connected !! DB HOST :  ${connectionInstance.connection.host}`)
     } catch (error) {

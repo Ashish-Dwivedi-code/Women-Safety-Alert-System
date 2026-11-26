@@ -8,7 +8,17 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_API_SECRET 
     });
 
-    const uploadOnCloudinary = async (localFilePath) => {
+const removeTempFile = (localFilePath) => {
+    try {
+        if (localFilePath && fs.existsSync(localFilePath)) {
+            fs.unlinkSync(localFilePath);
+        }
+    } catch (error) {
+        console.log("Temporary file cleanup error:", error.message);
+    }
+};
+
+const uploadOnCloudinary = async (localFilePath) => {
         try {
             if(!localFilePath) return null;
 
@@ -19,11 +29,11 @@ cloudinary.config({
             // file has been uploaded successfully
             console.log("file is uploaded on cloudinary")
             console.log("response during uploading to cloudinary :",response)
-            fs.unlinkSync(localFilePath) // remove the locally saved temporary file as the upload operation got failed
+            removeTempFile(localFilePath)
             return response;
             
         } catch (error) {
-            fs.unlinkSync(localFilePath) // remove the locally saved temporary file as the upload operation got failed
+            removeTempFile(localFilePath)
             return null;
         }
     }

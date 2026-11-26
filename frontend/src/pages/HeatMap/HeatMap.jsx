@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import api from "../../api/axios.js";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import HeatLayer from "../../components/HeatLayer";
-import "./Heatmap.css";
+import "./HeatMap.css";
 
 /* ── Risk level legend config ───────────────────────────────── */
 const LEGEND_ITEMS = [

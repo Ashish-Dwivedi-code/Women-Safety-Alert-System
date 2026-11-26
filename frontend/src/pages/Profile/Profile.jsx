@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../../api/axios";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/auth.js";
 import "./Profile.css";
 
 /* ── Avatar initials helper ─────────────────────────────────── */
@@ -15,8 +16,8 @@ const getInitials = (name = "") =>
 /* ── Profile (page) ─────────────────────────────────────────── */
 const Profile = () => {
   const navigate = useNavigate();
+  const { setUser: setAuthUser } = useAuth();
 
-  const [user, setUser] = useState({});
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(true);
@@ -24,7 +25,6 @@ const Profile = () => {
   const fetchProfile = async () => {
     try {
       const res = await api.get("/users/current-user");
-      setUser(res.data.data);
       setName(res.data.data.name);
       setEmail(res.data.data.email);
     } catch (error) {
@@ -38,16 +38,6 @@ const Profile = () => {
     fetchProfile();
   }, []);
 
-  const updateProfile = async () => {
-    try {
-      await api.patch("/users/update-account", { name, email });
-      alert("Profile Updated");
-      fetchProfile();
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   const deleteAccount = async () => {
     const confirmDelete = window.confirm(
       "Are you sure?\n\nYour account will be permanently deleted."
@@ -58,6 +48,7 @@ const Profile = () => {
       await api.delete("/users/delete-account");
       localStorage.removeItem("user");
       localStorage.removeItem("accessToken");
+      setAuthUser(null);
       alert("Account Deleted Successfully");
       navigate("/login");
     } catch (error) {
@@ -69,11 +60,13 @@ const Profile = () => {
   const logout = async () => {
     try {
       await api.post("/users/logout");
-      localStorage.removeItem("user");
-      localStorage.removeItem("accessToken");
-      navigate("/login");
     } catch (error) {
       console.log(error);
+    } finally {
+      localStorage.removeItem("user");
+      localStorage.removeItem("accessToken");
+      setAuthUser(null);
+      navigate("/login");
     }
   };
 

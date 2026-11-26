@@ -34,4 +34,4 @@ const journeySchema = new mongoose.Schema({
     timestamps: true
 });
 
-export const Journey =mongoose.model("Journey",journeySchema);
+export const Journey = mongoose.models.Journey || mongoose.model("Journey", journeySchema);

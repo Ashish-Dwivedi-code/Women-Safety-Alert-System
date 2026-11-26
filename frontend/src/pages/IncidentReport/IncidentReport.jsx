@@ -32,9 +32,7 @@ const IncidentReport = () => {
             formData.append("image", image);
           }
 
-          await api.post("/incidents", formData, {
-            headers: { "Content-Type": "multipart/form-data" },
-          });
+          await api.post("/incidents", formData);
 
           alert("Incident Report Submitted Successfully");
 

@@ -4,10 +4,10 @@ import {
 
 import {
     useAuth
-} from "../context/AuthContext";
+} from "../context/auth.js";
 
 const ProtectedRoute =
-({ children }) => {
+({ children, adminOnly = false }) => {
 
     const { user } =
     useAuth();
@@ -17,6 +17,16 @@ const ProtectedRoute =
         return (
             <Navigate
                 to="/login"
+            />
+        );
+    }
+
+    if (adminOnly && user.role !== "Admin") {
+
+        return (
+            <Navigate
+                to="/dashboard"
+                replace
             />
         );
     }

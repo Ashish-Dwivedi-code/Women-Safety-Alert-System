@@ -3,7 +3,6 @@ import { SOS } from "../models/SOS.model.js";
 import { ApiError } from "../utils/ApiError.js";
 import { asynchandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
-import jwt from "jsonwebtoken"
 import { sendSMS } from "../utils/sendSMS.js";
 
 import { User } from "../models/user.model.js";
@@ -57,7 +56,7 @@ const createSOS = asynchandler(async(req,res) => {
 
 
     return res.status(201).json(
-            new ApiResponse(200, sos, "sos registerd successfully")
+            new ApiResponse(201, sos, "SOS registered successfully")
     )
 
 
@@ -76,7 +75,9 @@ const getMySOSAlerts = asynchandler(async(req,res)=> {
             data : alerts
         })
     } catch (error) {
-        throw new ApiError(400,"error message :",error.message)
+        if (error instanceof ApiError) throw error;
+
+        throw new ApiError(500, error.message)
     }
 })
 
@@ -103,7 +104,9 @@ const resolveSOS = asynchandler(async(req,res) => {
             data : sos
         });
     } catch (error) {
-        throw new ApiError(500,error.message)
+        if (error instanceof ApiError) throw error;
+
+        throw new ApiError(500, error.message)
     }
     
 })

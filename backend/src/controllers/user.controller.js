@@ -2,9 +2,17 @@ import { User } from "../models/user.model.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asynchandler } from "../utils/asyncHandler.js";
-import { SOS } from "../models/sos.model.js";
-import { Incident } from "../models/incident.model.js";
+import { SOS } from "../models/SOS.model.js";
+import { Incident } from "../models/Incident.model.js";
+import { Journey } from "../models/journey.model.js";
 import jwt from "jsonwebtoken"
+
+
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax"
+};
 
 
 const generateAccessAndRefreshTokens = async (userId) => {
@@ -29,17 +37,11 @@ const generateAccessAndRefreshTokens = async (userId) => {
 const registerUser = asynchandler(async (req, res) => {
 
     // get user details from frontend
-    const { name, email, phone, password, trustedContacts, role} = req.body
-
-    console.log("req.body : ", req.body)
-    console.log("Name : ", name)
-    console.log("email:", email)
-    console.log("Phone Number : ", phone)
-    console.log("trusted contacts :" , trustedContacts)
+    const { name, email, phone, password, trustedContacts } = req.body
 
     // check validation
     if (
-        [name, email, phone, password].some((field) => field?.trim() === "")
+        [name, email, phone, password].some((field) => !field || !field.trim())
     ) {
         throw new ApiError(400, "All Fields are required")
     }
@@ -74,7 +76,7 @@ const registerUser = asynchandler(async (req, res) => {
     }
 
     return res.status(201).json(
-        new ApiResponse(200, createdUser, "User registerd successfully")
+        new ApiResponse(201, createdUser, "User registered successfully")
     )
 })
 
@@ -84,14 +86,12 @@ const loginUser = asynchandler(async (req, res) => {
     const { name, email, password } = req.body
 
     //atleast one is mandatory
-    if (!email || !password) {
+    if ((!email && !name) || !password) {
         throw new ApiError(400, "username or Password is required")
     }
 
     //find user from database either by name or email
-    const user = await User.findOne({
-        $or: [{ name }, { email }]
-    })
+    const user = await User.findOne(email ? { email } : { name })
 
     if (!user) {
         throw new ApiError(404, " user does not exist")
@@ -112,16 +112,10 @@ const loginUser = asynchandler(async (req, res) => {
 
     const loggedInUser = await User.findById(user._id).select("-password -refreshToken")
 
-    // send cookies 
-    const options = {
-        httpOnly: true,
-        secure: true
-    }
-
     return res
         .status(200)
-        .cookie("accessToken", accessToken, options)
-        .cookie("refreshToken", refreshToken, options)
+        .cookie("accessToken", accessToken, cookieOptions)
+        .cookie("refreshToken", refreshToken, cookieOptions)
         .json(
             new ApiResponse(
                 200,
@@ -145,7 +139,7 @@ const logoutUser = asynchandler(async (req, res) => {
         req.user._id,
         {
             $set: {
-                refreshToken: undefined
+                refreshToken: null
             }
         },
         {
@@ -153,15 +147,10 @@ const logoutUser = asynchandler(async (req, res) => {
         }
     )
 
-    const options = {
-        httpOnly: true,
-        secure: true
-    }
-
     return res
         .status(200)
-        .clearCookie("accessToken", options)
-        .clearCookie("refreshToken", options)
+        .clearCookie("accessToken", cookieOptions)
+        .clearCookie("refreshToken", cookieOptions)
         .json(
             new ApiResponse(
                 200,
@@ -194,17 +183,12 @@ const refreshAccessToken = asynchandler(async (req, res) => {
             throw new ApiError(401, "refresh token is expired or used")
         }
     
-        const options = {
-            httpOnly: true,
-            secure: true
-        }
-    
-        const { accessToken, newRefreshToken } = await generateAccessAndRefreshTokens(user._id)
+        const { accessToken, refreshToken: newRefreshToken } = await generateAccessAndRefreshTokens(user._id)
     
         return res
             .status(200)
-            .cookie("accessToken", accessToken, options)
-            .cookie("refreshToken", newRefreshToken, options)
+            .cookie("accessToken", accessToken, cookieOptions)
+            .cookie("refreshToken", newRefreshToken, cookieOptions)
             .json(
                 new ApiResponse(
                     200,
@@ -213,7 +197,9 @@ const refreshAccessToken = asynchandler(async (req, res) => {
                 )
             )
     } catch (error) {
-        throw new ApiError(401,error?.message || 
+        if (error instanceof ApiError) throw error;
+
+        throw new ApiError(401, error?.message ||
             "invalid refresh token"
         )
     }
@@ -255,22 +241,27 @@ const getCurrentUser = asynchandler(async(req,res)=> {
 
 const updateAccountDetails = asynchandler(async (req,res) => {
 
-    const {email, phone} = req.body
+    const { name, email, phone } = req.body
 
-    if(!email || !phone){
-        throw new ApiError(400,"All fields are required")
+    const update = {}
+    if (name !== undefined) update.name = name
+    if (email !== undefined) update.email = email
+    if (phone !== undefined) update.phone = phone
+
+    if (Object.keys(update).length === 0) {
+        throw new ApiError(400,"At least one field is required")
     }
 
     const user = await User.findByIdAndUpdate(
         req.user?._id,
         {
-            $set:{
-                email,
-                phone
-            }
+            $set: update
         },
-        {new:true}
-    ).select("-password")
+        {
+            new: true,
+            runValidators: true
+        }
+    ).select("-password -refreshToken")
 
     return res
     .status(200)
@@ -433,18 +424,18 @@ const deleteAccount = asynchandler(async (req, res) => {
         user: userId
     });
 
+    // Delete journeys
+    await Journey.deleteMany({
+        user: userId
+    });
+
     // Delete user
     await User.findByIdAndDelete(userId);
 
-    const options = {
-        httpOnly: true,
-        secure: true
-    };
-
     return res
         .status(200)
-        .clearCookie("accessToken", options)
-        .clearCookie("refreshToken", options)
+        .clearCookie("accessToken", cookieOptions)
+        .clearCookie("refreshToken", cookieOptions)
         .json(
             new ApiResponse(
                 200,

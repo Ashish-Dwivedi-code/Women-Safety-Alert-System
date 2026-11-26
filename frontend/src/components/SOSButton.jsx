@@ -36,8 +36,10 @@ const SOSButton = () => {
                         "Failed to send SOS"
                     );
                 }
+            },
+            () => {
+                alert("Location access is required to send an SOS alert.");
             }
-
         );
     };
 

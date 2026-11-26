@@ -2,6 +2,7 @@ import { User } from "../models/user.model.js";
 import { Incident } from "../models/Incident.model.js";
 import { SOS } from "../models/SOS.model.js";
 
+import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asynchandler } from "../utils/asyncHandler.js";
 
@@ -271,6 +272,10 @@ const getHeatmapData = asynchandler(async (req, res) => {
 const updateIncidentStatus = asynchandler(async (req, res) => {
 
     const { status } = req.body;
+
+    if (!["Pending", "Under Review", "Resolved"].includes(status)) {
+        throw new ApiError(400, "Invalid incident status");
+    }
 
     const incident =
     await Incident.findById(

@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/Login/Login.jsx";
 import Register from "./pages/Register/Register.jsx";
@@ -9,7 +9,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import JourneyTracking from "./pages/JourneyTracking/JourneyTracking.jsx";
 import NearbyPlaces from "./pages/NearbyPlaces/NearbyPlaces.jsx";
 import TrackJourney from "./pages/TrackJourney/TrackJourney.jsx";
-import Heatmap from "./pages/Heatmap/HeatMap.jsx";
+import Heatmap from "./pages/HeatMap/HeatMap.jsx";
 import IncidentReport from "./pages/IncidentReport/IncidentReport.jsx";
 import AdminIncidents from "./pages/AdminIncident/AdminIncidents.jsx";
 import AdminSOS from "./pages/AdminSOS/AdminSOS.jsx";
@@ -23,6 +23,8 @@ function App() {
 
   return (
     <Routes>
+
+      <Route path="/" element={<Navigate to="/login" replace />} />
 
       <Route
         path="/login"
@@ -46,7 +48,7 @@ function App() {
       <Route
         path="/admin"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute adminOnly>
             <AdminDashboard />
           </ProtectedRoute>
         }
@@ -72,17 +74,13 @@ function App() {
 
       <Route
         path="/track/:trackingId"
-        element={
-          <ProtectedRoute>
-            <TrackJourney />
-          </ProtectedRoute>
-        }
+        element={<TrackJourney />}
       />
 
       <Route
         path="/heatmap"
         element={
-            <ProtectedRoute>
+            <ProtectedRoute adminOnly>
                 <Heatmap />
             </ProtectedRoute>
       }
@@ -103,7 +101,7 @@ function App() {
 
           element={
 
-          <ProtectedRoute>
+          <ProtectedRoute adminOnly>
 
           <AdminIncidents/>
 
@@ -119,7 +117,7 @@ function App() {
 
           element={
 
-          <ProtectedRoute>
+          <ProtectedRoute adminOnly>
 
           <AdminSOS/>
 
@@ -159,7 +157,7 @@ function App() {
       <Route
           path="/admin/users"
           element={
-              <ProtectedRoute>
+              <ProtectedRoute adminOnly>
                   <AdminUsers />
               </ProtectedRoute>
           }
@@ -173,6 +171,8 @@ function App() {
               </ProtectedRoute>
           }
       />
+
+      <Route path="*" element={<Navigate to="/login" replace />} />
 
     </Routes>
 

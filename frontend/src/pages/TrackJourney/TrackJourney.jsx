@@ -88,7 +88,7 @@ const TrackJourney = () => {
           <div className="tj-detail">
             <span className="tj-detail-label">User</span>
             <span className="tj-detail-value">
-              {journey.user.name}
+              {journey.user?.name || "Unknown user"}
             </span>
           </div>
 
@@ -114,7 +114,7 @@ const TrackJourney = () => {
       </div>
 
       {/* Journey Completed */}
-      {journey.status.toLowerCase() === "completed" ? (
+      {(journey.status || "").toLowerCase() === "completed" ? (
 
         <div className="tj-completed">
 

@@ -31,30 +31,18 @@ router.route("/sos")
     .get(getAllSOSAlerts);
 
 router.route("/analytics")
-    .get(
-        verifyJWT,
-        verifyAdmin,
-        getAnalytics
-    );
+    .get(getAnalytics);
 
 router.route("/heatmap")
-    .get(
-        verifyJWT,
-        verifyAdmin,
-        getHeatmapData
-    );
+    .get(getHeatmapData);
 
 router.patch(
     "/incidents/:incidentId",
-    verifyJWT,
-    verifyAdmin,
     updateIncidentStatus
 );
 
 router.patch(
     "/sos/:sosId",
-    verifyJWT,
-    verifyAdmin,
     resolveSOSAdmin
 );
 

@@ -51,14 +51,14 @@ const IncidentCard = ({ incident, onStatusChange }) => {
     <div className="ai-meta-item">
         <span className="ai-meta-icon">👤</span>
         <span className="ai-meta-value">
-            {incident.user.name}
+            {incident.user?.name || "Unknown user"}
         </span>
     </div>
 
     <div className="ai-meta-item">
         <span className="ai-meta-icon">✉️</span>
         <span className="ai-meta-value">
-            {incident.user.email}
+            {incident.user?.email || "No email"}
         </span>
     </div>
 

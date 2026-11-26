@@ -1,7 +1,9 @@
+import "./env.js"
 import express from "express"
 import cors from "cors"
 import cookieParser from "cookie-parser"
 import nearbyRouter from "./routes/nearby.routes.js";
+import { ApiResponse } from "./utils/ApiResponse.js";
 
 const app = express();
 
@@ -38,7 +40,16 @@ app.use("/api/v1/admin", adminRouter)
 app.use("/api/v1/nearby", nearbyRouter)
 app.use("/api/v1/journey", journeyRouter)
 
-// http://localhost:8000/api/v1/users/register
+app.use((err, req, res, next) => {
+    const statusCode = err.statusCode || 500;
 
+    return res.status(statusCode).json(
+        new ApiResponse(
+            statusCode,
+            null,
+            err.message || "Server error"
+        )
+    );
+});
 
 export {app}

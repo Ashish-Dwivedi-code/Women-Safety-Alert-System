@@ -22,8 +22,10 @@ const startJourney = asynchandler(async (req, res) => {
 
     const user = await User.findById(req.user._id);
 
+    const clientUrl = process.env.CORS_ORIGIN || "http://localhost:5173";
+
     const trackingLink =
-        `http://localhost:5173/track/${trackingId}`;
+        `${clientUrl.replace(/\/+$/, "")}/track/${trackingId}`;
 
     for (const contact of user.trustedContacts) {
 

@@ -1,4 +1,4 @@
-import dotenv from "dotenv";
+import "./env.js";
 import http from "http";
 import { Server } from "socket.io";
 
@@ -6,8 +6,6 @@ import connectDB from "./db/index.js";
 import { app } from "./app.js";
 
 import { initializeSocket } from "./socket/socket.js";
-
-dotenv.config();
 
 connectDB()
 .then(() => {
@@ -20,7 +18,7 @@ connectDB()
     // Create Socket.IO Server
     const io = new Server(server, {
         cors: {
-            origin: "*",
+            origin: process.env.CORS_ORIGIN || "http://localhost:5173",
             credentials: true
         }
     });
