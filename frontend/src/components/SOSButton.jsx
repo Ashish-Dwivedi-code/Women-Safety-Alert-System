@@ -25,7 +25,7 @@ const SOSButton = () => {
                     );
 
                     alert(
-                        "SOS Sent Successfully!"
+                        "SOS alert sent! SMS and calls are on the way."
                     );
 
                 } catch (error) {

@@ -46,4 +46,4 @@ const sendSMS = async (
     }
 };
 
-export { sendSMS };
+export { sendSMS, normalizePhone };

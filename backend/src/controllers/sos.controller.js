@@ -4,6 +4,7 @@ import { ApiError } from "../utils/ApiError.js";
 import { asynchandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { sendSMS } from "../utils/sendSMS.js";
+import { makeCall } from "../utils/sendCall.js";
 
 import { User } from "../models/user.model.js";
 import { getIO } from "../socket/socket.js";
@@ -44,6 +45,11 @@ const createSOS = asynchandler(async(req,res) => {
                     Location: ${locationLink}
                             `; 
 
+    const callMessage =
+        `Women safety alert. ${user.name} needs help. ` +
+        `Latitude ${latitude}, longitude ${longitude}. ` +
+        `Location link has been sent by SMS.`;
+
     for (
         const contact
         of user.trustedContacts
@@ -51,6 +57,11 @@ const createSOS = asynchandler(async(req,res) => {
             await sendSMS(
                 contact.phone,
                 smsMessage
+            );
+
+            await makeCall(
+                contact.phone,
+                callMessage
             );
         }
 
